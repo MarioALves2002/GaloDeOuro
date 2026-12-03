@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- O navegador usa a largura do aparelho para aplicar as regras de celular. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
@@ -10,13 +11,16 @@
 
     <title>Galo de Ouro | Exposição, aves e acessórios</title>
 
+    <!-- Carrega primeiro os estilos comuns e depois os da exposição. -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home.css">
+    <!-- Após a leitura do HTML, a sessão identifica a conta e o carrinho mostra seus itens. -->
     <script src="js/session.js" defer></script>
     <script src="js/cart.js" defer></script>
 </head>
 
 <body id="topo">
+    <!-- O primeiro atalho permite pular o menu pelo teclado. -->
     <a href="#conteudo" class="skip-link">
         Pular para o conteúdo
     </a>
@@ -28,6 +32,7 @@
                 <p>Exposição, aves e acessórios</p>
             </a>
 
+            <!-- Os links apontam para as seções desta página e o último muda conforme a sessão. -->
             <nav class="site-nav" aria-label="Navegação principal">
                 <ul>
                     <li><a href="#inicio">Início</a></li>
@@ -37,6 +42,7 @@
                 </ul>
             </nav>
 
+            <!-- O resumo abre o carrinho e mostra a quantidade de unidades da conta. -->
             <details class="header-cart">
                 <summary>
                     <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -52,6 +58,7 @@
                     </span>
                 </summary>
 
+                <!-- O script preenche a lista com produtos e botões para remover uma unidade. -->
                 <div class="cart-panel">
                     <h2>Seu carrinho</h2>
                     <p id="cart-message" role="status">Nenhum produto adicionado.</p>
@@ -65,7 +72,9 @@
         </div>
     </header>
 
+    <!-- O destino do atalho pode receber foco sem entrar na sequência normal da tecla Tab. -->
     <main id="conteudo" tabindex="-1">
+        <!-- Os atalhos levam à exposição e à loja. -->
         <section id="inicio" aria-labelledby="titulo-inicio">
             <h2 id="titulo-inicio">Bem-vindo ao Galo de Ouro</h2>
 
@@ -86,6 +95,7 @@
             </div>
         </section>
 
+        <!-- Cada exemplar tem uma foto na frente e uma descrição no verso. -->
         <section id="galos" aria-labelledby="titulo-galos">
             <h2 id="titulo-galos">Galos em destaque</h2>
 
@@ -94,14 +104,18 @@
                 para descobrir seus detalhes.
             </p>
 
+            <!-- A grade reúne três cards independentes, cada um com sua própria caixa de seleção. -->
             <div class="rooster-cards">
                 <article class="rooster-card" aria-labelledby="nome-abel">
+                    <!-- A etiqueta abaixo da foto marca a caixa e o CSS vira o card. -->
                     <input type="checkbox" id="card-abel" class="card-toggle" aria-controls="detalhes-abel">
 
+                    <!-- A frente e o verso ficam juntos para o CSS girar ambos de uma vez. -->
                     <div class="card-inner">
                         <div class="card-front">
                             <h3 id="nome-abel">Abel Ferreira</h3>
 
+                            <!-- A figura associa a foto do exemplar à sua legenda. -->
                             <figure>
                                 <img src="img/abel.jpg" alt="Galo português chamado Abel Ferreira" width="600"
                                     height="500" loading="lazy">
@@ -114,6 +128,7 @@
                             <p>Raça: Português</p>
                         </div>
 
+                        <!-- O verso reúne os detalhes que aparecem ao marcar a caixa. -->
                         <div class="card-back" id="detalhes-abel">
                             <h3>Abel Ferreira</h3>
 
@@ -129,6 +144,7 @@
                         </div>
                     </div>
 
+                    <!-- O atributo for liga o rótulo à caixa de Abel e os dois textos acompanham a virada. -->
                     <label for="card-abel" class="card-control">
                         <span class="card-control-open">
                             Ver detalhes de Abel Ferreira
@@ -140,6 +156,7 @@
                     </label>
                 </article>
 
+                <!-- O controle de Imperador usa um identificador próprio para virar apenas este card. -->
                 <article class="rooster-card" aria-labelledby="nome-imperador">
                     <input type="checkbox" id="card-imperador" class="card-toggle" aria-controls="detalhes-imperador">
 
@@ -185,6 +202,7 @@
                     </label>
                 </article>
 
+                <!-- O controle de Bruxo segue a mesma estrutura e funciona independentemente dos outros. -->
                 <article class="rooster-card" aria-labelledby="nome-bruxo">
                     <input type="checkbox" id="card-bruxo" class="card-toggle" aria-controls="detalhes-bruxo">
 
@@ -232,12 +250,15 @@
             </div>
         </section>
 
+        <!-- Cada destaque leva ao produto correspondente na loja. -->
         <section id="aves" class="store-section" aria-labelledby="titulo-aves">
             <h2 id="titulo-aves">Destaques da loja</h2>
 
             <p>Confira nossa seleção e visite a loja para conhecer os exemplares.</p>
 
+            <!-- O carrossel recebe foco pelo teclado para permitir percorrer as ofertas. -->
             <div class="offers-carousel" role="region" aria-label="Destaques da loja" tabindex="0">
+                <!-- Cada link usa o identificador do produto para abrir a loja no exemplar escolhido. -->
                 <article class="offer-card">
                     <img src="img/abel.jpg" alt="Galo Abel Ferreira" width="600" height="500" loading="lazy">
 
@@ -286,6 +307,7 @@
 
     </main>
 
+    <!-- O rodapé reúne a apresentação da marca, a navegação e um atalho para o catálogo. -->
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-main">
@@ -337,6 +359,7 @@
                 </div>
             </div>
 
+            <!-- A última faixa oferece o retorno ao elemento com o identificador topo. -->
             <div class="footer-bottom">
                 <p>© 2026 Galo de Ouro.</p>
 

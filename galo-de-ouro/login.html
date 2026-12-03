@@ -3,13 +3,16 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- Usa a largura do aparelho para ajustar o cartão ao celular. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Entrar | Galo de Ouro</title>
 
+    <!-- As regras de acesso complementam a aparência comum do site. -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/auth.css">
 
+    <!-- Os scripts de senha e contas ficam disponíveis antes dos eventos de login e cadastro. -->
     <script src="js/password.js" defer></script>
     <script src="js/accounts.js" defer></script>
     <script src="js/admin-demo.js" defer></script>
@@ -17,6 +20,7 @@
 </head>
 
 <body class="auth-page">
+    <!-- O cartão reúne o retorno ao início, o título e os dois formulários. -->
     <main class="auth-card">
         <a href="index.html" class="auth-brand">
             Galo de Ouro
@@ -30,7 +34,9 @@
             Entre ou cadastre-se para continuar suas compras.
         </p>
 
+        <!-- O acesso começa pelo login e o botão abaixo alterna para o cadastro. -->
         <form id="login-form" class="auth-form" method="post">
+            <!-- Os rótulos apontam para os campos obrigatórios de e-mail e senha. -->
             <label for="login-email">E-mail</label>
             <input
                 type="email"
@@ -49,18 +55,21 @@
                 required
             >
 
+            <!-- Entrar envia os dados ao script e a área de status anuncia o resultado. -->
             <button type="submit" class="button button-primary">
                 Entrar
             </button>
             <p id="login-message" class="auth-message" role="status"></p>
         </form>
 
+        <!-- O cadastro começa escondido e reutiliza o espaço ocupado pelo login. -->
         <form
             id="register-form"
             class="auth-form"
             method="post"
             hidden
         >
+            <!-- O cadastro usa o nome para identificar a pessoa e o e-mail para localizar a conta. -->
             <label for="register-name">Nome completo</label>
             <input
                 type="text"
@@ -88,6 +97,7 @@
                 required
             >
 
+            <!-- O segundo campo de senha permite detectar diferenças antes de criar a conta. -->
             <label for="register-confirm-password">
                 Confirme a senha
             </label>
@@ -99,12 +109,14 @@
                 required
             >
 
+            <!-- O botão solicita o cadastro e a mensagem abaixo explica o resultado. -->
             <button type="submit" class="button button-primary">
                 Criar conta
             </button>
             <p id="register-message" class="auth-message" role="status"></p>
         </form>
 
+        <!-- Este botão troca os formulários sem enviar os campos preenchidos. -->
         <button type="button" id="auth-toggle" class="auth-switch">
             Não tem conta? Cadastre-se
         </button>

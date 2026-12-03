@@ -2,10 +2,13 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <!-- A largura do aparelho define quanto espaço o painel pode usar. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel de demonstração | Galo de Ouro</title>
+    <!-- O painel compartilha os estilos de cartão e formulário da tela de acesso. -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/auth.css">
+    <!-- Os scripts de conta e sessão carregam antes do script que verifica o acesso ao painel. -->
     <script src="js/password.js" defer></script>
     <script src="js/accounts.js" defer></script>
     <script src="js/admin-demo.js" defer></script>
@@ -13,23 +16,28 @@
     <script src="js/painel.js" defer></script>
 </head>
 <body class="auth-page">
+    <!-- O painel aparece depois que o script confere o perfil da conta. -->
     <main id="admin-panel" class="auth-card" hidden>
         <a href="index.html" class="auth-brand">Galo de Ouro</a>
         <h1 class="auth-title">Painel de demonstração</h1>
         <p class="auth-description">Painel de demonstração local. As aves ficam salvas apenas neste navegador.</p>
+        <!-- Cada indicador tem um identificador para o script preencher com o total correspondente. -->
         <dl class="admin-summary" aria-label="Resumo do projeto">
             <div><dt>Aves no catálogo</dt><dd id="total-birds">—</dd></div>
             <div><dt>Contas</dt><dd id="total-accounts">—</dd></div>
             <div><dt>Clientes</dt><dd id="total-clients">—</dd></div>
             <div><dt>Administradores</dt><dd id="total-admins">—</dd></div>
         </dl>
+        <!-- Esta área anuncia problemas ao carregar o resumo. -->
         <p id="panel-message" class="auth-message" role="status"></p>
+        <!-- As aves salvas aqui também aparecem na loja. -->
         <h2>Cadastrar ave</h2>
         <form id="bird-form" class="auth-form">
             <label for="bird-name">Nome da ave</label>
             <input id="bird-name" name="nome" required>
             <label for="bird-breed">Raça</label>
             <input id="bird-breed" name="raca" required>
+            <!-- A lista limita a escolha às três imagens disponíveis no projeto. -->
             <label for="bird-photo">Foto</label>
             <select id="bird-photo" name="foto" required>
                 <option value="">Escolha uma foto</option>
@@ -37,13 +45,16 @@
                 <option value="img/imperador.jpg">Imperador</option>
                 <option value="img/bruxo.jpg">Bruxo</option>
             </select>
+            <!-- O envio salva a ave e a mensagem logo abaixo indica sucesso ou erro. -->
             <button type="submit" class="button button-primary">Salvar ave</button>
             <p id="bird-message" class="auth-message" role="status"></p>
         </form>
         <h2>Aves cadastradas no painel</h2>
+        <!-- O script mostra um aviso se a lista estiver vazia e cria uma linha por ave salva. -->
         <p id="bird-list-message" class="auth-message"></p>
         <ul id="bird-list" class="admin-birds"></ul>
         <h2>Criar administrador</h2>
+        <!-- Este formulário cria uma conta administrativa com e-mail e confirmação da senha. -->
         <form id="admin-form" class="auth-form">
             <label for="admin-name">Nome</label>
             <input id="admin-name" name="nome" autocomplete="name" required>
@@ -55,9 +66,12 @@
             <input id="admin-confirm-password" name="confirmacao" type="password" autocomplete="new-password" required>
             <button type="submit" class="button button-primary">Criar administrador</button>
         </form>
+        <!-- Esta mensagem informa o resultado do cadastro ou da troca de perfil. -->
         <p id="user-message" class="auth-message" role="status"></p>
+        <!-- Cada conta recebe um botão para mudar seu perfil. -->
         <h2>Contas</h2>
         <ul id="user-list" class="admin-users"></ul>
+        <!-- O primeiro link abre a loja e o segundo encerra a sessão desta aba. -->
         <p><a href="loja.html">Abrir loja</a> · <a href="login.html" id="account-link">Sair</a></p>
     </main>
 </body>

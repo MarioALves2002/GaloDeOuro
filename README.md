@@ -149,6 +149,28 @@ Não há cálculo de valores, finalização de pedidos ou pagamentos.
 
 Os preços das aves são apresentados como **Preço sob consulta**, e o catálogo de acessórios está indicado como disponível em breve.
 
+## Capturas de tela
+
+**Início no desktop (1280 px).** O menu e os três cards da exposição ficam lado a lado em suas respectivas linhas.
+
+![Página inicial com a exposição em três colunas](docs/imagens/inicio-desktop.png)
+
+**Início no celular (375 px).** O menu fica abaixo da marca e cada card ocupa uma linha.
+
+![Página inicial com o primeiro exemplar da exposição](docs/imagens/inicio-celular.png)
+
+**Loja no celular (375 px).** O carrinho aberto mostra o item, a quantidade e o botão “Remover 1”.
+
+![Minicarrinho aberto com uma unidade de Abel Ferreira](docs/imagens/loja-carrinho-celular.png)
+
+**Login no celular (375 px).** O botão abaixo do formulário alterna para o cadastro.
+
+![Formulário de login com acesso ao cadastro](docs/imagens/login-celular.png)
+
+**Painel no celular (375 px).** O resumo inclui Aurora, uma ave fictícia cadastrada pela conta de demonstração.
+
+![Painel administrativo com o resumo e o cadastro de aves](docs/imagens/painel-celular.png)
+
 ## Próximas etapas
 
 - Definir o fluxo de consulta ou compra.

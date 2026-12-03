@@ -1,14 +1,17 @@
+/* As seções da inicial ganham espaço acima e abaixo do conteúdo. */
 #inicio,
 #galos,
 .store-section {
     padding: 40px 0;
 }
 
+/* Uma borda separa a abertura centralizada da exposição. */
 #inicio {
     border-bottom: 1px solid var(--cor-borda);
     text-align: center;
 }
 
+/* Os títulos das três seções compartilham tamanho e alinhamento. */
 #inicio h2,
 #galos > h2,
 .store-section h2 {
@@ -18,16 +21,19 @@
     text-align: center;
 }
 
+/* O título de abertura deixa espaço para o texto de apresentação. */
 #inicio h2 {
     margin-bottom: 16px;
 }
 
+/* Limita a largura do parágrafo para facilitar a leitura. */
 #inicio > p {
     max-width: 700px;
     margin: 0 auto;
     color: var(--cor-texto-suave);
 }
 
+/* No celular, os dois atalhos ficam empilhados e centralizados. */
 .intro-actions {
     display: flex;
     flex-direction: column;
@@ -36,18 +42,21 @@
     margin: 24px auto 0;
 }
 
+/* Centraliza a introdução da exposição acima dos cards. */
 #galos > p {
     margin: 0 0 30px;
     color: var(--cor-texto-suave);
     text-align: center;
 }
 
+/* No celular, cada exemplar ocupa uma linha da exposição. */
 .rooster-cards {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
 }
 
+/* Cada card reserva uma linha para as faces e outra para o controle de virada. */
 .rooster-card {
     position: relative;
     display: grid;
@@ -58,6 +67,7 @@
     text-align: center;
 }
 
+/* Mantém a caixa acessível pelo teclado e deixa apenas seu rótulo visível. */
 .card-toggle {
     position: absolute;
     width: 1px;
@@ -72,6 +82,7 @@
     margin: 0;
 }
 
+/* As faces giram juntas em três dimensões dentro deste elemento. */
 .card-inner {
     display: grid;
     min-width: 0;
@@ -79,6 +90,7 @@
     transition: transform var(--duracao-giro) ease-in-out;
 }
 
+/* As faces ocupam a mesma célula para manter a altura do card durante o giro. */
 .card-front,
 .card-back {
     grid-area: 1 / 1;
@@ -92,10 +104,12 @@
     transition: visibility 0s calc(var(--duracao-giro) / 2);
 }
 
+/* A frente clara destaca a foto do exemplar. */
 .card-front {
     background-color: var(--cor-superficie);
 }
 
+/* Os títulos da frente e do verso usam o mesmo tamanho para identificar a ave. */
 .card-front h3,
 .card-back h3 {
     margin: 0;
@@ -103,10 +117,12 @@
     line-height: 1.3;
 }
 
+/* A foto e sua legenda ganham espaço entre o título e o texto. */
 .card-front figure {
     margin: 18px 0;
 }
 
+/* A foto acompanha a largura do card e mantém a proporção com um recorte central. */
 .rooster-card img {
     display: block;
     width: 100%;
@@ -116,6 +132,7 @@
     object-fit: cover;
 }
 
+/* A legenda menor fica abaixo da foto. */
 .card-front figcaption {
     margin-top: 10px;
     color: var(--cor-texto-suave);
@@ -123,12 +140,14 @@
     line-height: 1.5;
 }
 
+/* O texto em negrito destaca a informação abaixo da figura. */
 .card-front > p {
     margin: 0;
     font-size: 14px;
     font-weight: 700;
 }
 
+/* O verso começa escondido e já girado para ficar legível após a virada. */
 .card-back {
     display: flex;
     flex-direction: column;
@@ -140,15 +159,18 @@
     transform: rotateY(180deg);
 }
 
+/* O título dourado contrasta com o fundo escuro do verso. */
 .card-back h3 {
     color: var(--cor-destaque);
 }
 
+/* Os parágrafos do verso usam o espaçamento definido pela coluna. */
 .card-back p {
     margin: 0;
     font-size: 15px;
 }
 
+/* O rótulo ocupa uma faixa inteira para facilitar o toque que vira o card. */
 .card-control {
     display: grid;
     place-items: center;
@@ -166,51 +188,63 @@
         color var(--transicao-padrao);
 }
 
+/* O rótulo muda de cor quando o ponteiro passa por ele. */
 .card-control:hover {
     background-color: var(--cor-escura-hover);
     color: var(--cor-destaque);
 }
 
+/* A opção de fechar começa escondida enquanto a foto está na frente. */
 .card-control-close {
     display: none;
 }
 
+/* O sinal ~ alcança o rótulo seguinte para mostrar nele o foco da caixa. */
 .card-toggle:focus-visible ~ .card-control {
     outline: 3px solid var(--cor-destaque);
     outline-offset: 4px;
 }
 
+/* A caixa marcada gira as duas faces juntas e mostra o verso. */
 .card-toggle:checked + .card-inner {
+    /* :checked seleciona a caixa marcada e o sinal + alcança o elemento seguinte, que contém as faces. */
     transform: rotateY(180deg);
 }
 
+/* Com a caixa marcada, esconde a frente depois do início do giro. */
 .card-toggle:checked + .card-inner .card-front {
     visibility: hidden;
 }
 
+/* Exibe os detalhes do verso quando a caixa está marcada. */
 .card-toggle:checked + .card-inner .card-back {
     visibility: visible;
 }
 
+/* O sinal ~ alcança o rótulo do mesmo card e esconde o convite para abrir. */
 .card-toggle:checked ~ .card-control .card-control-open {
     display: none;
 }
 
+/* Mostra a opção de voltar à foto no lugar do convite para abrir. */
 .card-toggle:checked ~ .card-control .card-control-close {
     display: inline;
 }
 
+/* A borda separa os destaques da loja da exposição. */
 .store-section {
     border-top: 1px solid var(--cor-borda);
     text-align: center;
 }
 
+/* Centraliza e limita a largura do texto que apresenta as ofertas. */
 .store-section > p {
     max-width: 600px;
     margin: 0 auto;
     color: var(--cor-texto-suave);
 }
 
+/* O selo dourado identifica o aviso da loja. */
 .store-status {
     display: inline-block;
     margin-top: 20px;
@@ -223,6 +257,7 @@
     font-weight: 700;
 }
 
+/* Só as ofertas rolam para o lado em telas estreitas. */
 .offers-carousel {
     display: grid;
     grid-auto-flow: column;
@@ -238,11 +273,13 @@
     scrollbar-color: var(--cor-destaque) var(--cor-borda);
 }
 
+/* O contorno do carrossel indica que ele recebeu foco pelo teclado. */
 .offers-carousel:focus-visible {
     outline: 3px solid var(--cor-destaque);
     outline-offset: 4px;
 }
 
+/* Cada oferta tem uma coluna para a foto e outra flexível para o texto. */
 .offer-card {
     display: grid;
     grid-template-columns: 72px minmax(0, 1fr);
@@ -260,6 +297,7 @@
     scroll-snap-align: start;
 }
 
+/* A miniatura preenche o espaço reservado sem esticar a imagem. */
 .offer-card img {
     display: block;
     width: 72px;
@@ -268,10 +306,12 @@
     object-fit: cover;
 }
 
+/* Permite que a coluna de texto encolha ao lado da miniatura. */
 .offer-body {
     min-width: 0;
 }
 
+/* O título claro fica legível sobre o fundo escuro da oferta. */
 .offer-body h3 {
     margin: 0;
     color: var(--cor-superficie);
@@ -279,6 +319,7 @@
     line-height: 1.3;
 }
 
+/* O dourado destaca o preço sob consulta. */
 .offer-price {
     margin: 4px 0 0;
     color: var(--cor-destaque);
@@ -286,6 +327,7 @@
     font-weight: 600;
 }
 
+/* O atalho para a loja aparece sublinhado dentro do card. */
 .offer-body .button {
     justify-content: flex-start;
     width: auto;
@@ -301,12 +343,15 @@
     text-underline-offset: 3px;
 }
 
+/* O link da oferta fica dourado ao passar o mouse. */
 .offer-body .button:hover {
     background-color: transparent;
     color: var(--cor-destaque);
 }
 
+/* A exposição passa a duas colunas e os atalhos ficam lado a lado. */
 @media (min-width: 640px) {
+    /* As seções ganham espaço vertical a partir de 640 px. */
     #inicio,
     #galos,
     .store-section {
@@ -314,34 +359,40 @@
         padding-bottom: 48px;
     }
 
+    /* Os títulos acompanham o aumento de espaço na tela. */
     #inicio h2,
     #galos > h2,
     .store-section h2 {
         font-size: 28px;
     }
 
+    /* Os atalhos passam a dividir uma linha centralizada. */
     .intro-actions {
         flex-direction: row;
         justify-content: center;
         max-width: none;
     }
 
+    /* A grade ganha duas colunas de mesma largura a partir de 640 px. */
     .rooster-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
     }
 
+    /* Cada oferta passa a ter largura fixa de 280 px. */
     .offers-carousel {
         grid-auto-columns: 280px;
     }
 }
 
+/* Os três exemplares passam a caber na mesma linha. */
 @media (min-width: 1024px) {
     .rooster-cards {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
+/* Desativa a animação do giro quando a pessoa prefere menos movimento. */
 @media (prefers-reduced-motion: reduce) {
     .card-inner,
     .card-front,

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <!-- Usa a largura do aparelho para que a grade responda ao tamanho da tela. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Loja | Galo de Ouro</title>
@@ -11,14 +12,17 @@
         content="Conheça o catálogo de aves e acessórios do Galo de Ouro."
     >
 
+    <!-- Combina o estilo comum do site com as regras do catálogo. -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/loja.css">
+    <!-- A sessão é lida e os cards são montados antes de ligar os botões ao carrinho. -->
     <script src="js/session.js" defer></script>
     <script src="js/catalog.js" defer></script>
     <script src="js/cart.js" defer></script>
 </head>
 
 <body id="topo" class="shop-page">
+    <!-- O atalho de teclado leva direto ao conteúdo principal da loja. -->
     <a href="#conteudo" class="skip-link">
         Pular para o conteúdo
     </a>
@@ -30,6 +34,7 @@
                 <p>Exposição, aves e acessórios</p>
             </a>
 
+            <!-- O menu liga a loja à exposição, às categorias e ao acesso da conta. -->
             <nav class="site-nav" aria-label="Navegação principal">
                 <ul>
                     <li><a href="index.html#inicio">Início</a></li>
@@ -40,6 +45,7 @@
                 </ul>
             </nav>
 
+            <!-- O controle nativo abre e fecha o carrinho pelo toque ou pelo teclado. -->
             <details class="header-cart">
                 <summary>
                     <svg
@@ -60,11 +66,13 @@
                     </span>
                 </summary>
 
+                <!-- O script coloca aqui os avisos, os produtos escolhidos e o botão de remover de cada um. -->
                 <div class="cart-panel">
                     <h2>Seu carrinho</h2>
                     <p id="cart-message" role="status">Nenhum produto adicionado.</p>
                     <ul id="cart-items" class="cart-items"></ul>
 
+                    <!-- Os atalhos do carrinho apontam para as categorias nesta página. -->
                     <div class="cart-panel-links">
                         <a href="#aves">Ver aves disponíveis</a>
                         <a href="#acessorios">Explorar acessórios</a>
@@ -75,6 +83,7 @@
     </header>
 
     <main id="conteudo" tabindex="-1">
+        <!-- A abertura mostra o caminho de volta ao início e os atalhos para navegar pela loja. -->
         <section class="shop-intro" aria-labelledby="titulo-loja">
             <nav class="shop-breadcrumb" aria-label="Localização">
                 <a href="index.html">Início</a>
@@ -85,6 +94,7 @@
             <h2 id="titulo-loja">Loja Galo de Ouro</h2>
             <p>Conheça os exemplares e encontre sua próxima ave.</p>
 
+            <!-- Os links saltam para cada categoria ou abrem o painel de demonstração. -->
             <nav class="shop-categories" aria-label="Categorias da loja">
                 <a href="#aves">Aves</a>
                 <a href="#acessorios">Acessórios</a>
@@ -97,14 +107,18 @@
             class="shop-section"
             aria-labelledby="titulo-catalogo"
         >
+            <!-- O script atualiza a contagem depois de incluir as aves cadastradas. -->
             <div class="catalog-heading">
                 <h2 id="titulo-catalogo">Aves à venda</h2>
                 <p class="catalog-count">3 exemplares</p>
             </div>
 
+            <!-- Esta área anuncia uma falha caso as aves locais não possam ser carregadas. -->
             <p id="catalog-message" role="status"></p>
+            <!-- A grade começa com três aves e recebe as cadastradas pelo painel. -->
             <div class="products-grid">
                 <article id="produto-abel" class="product-card">
+                    <!-- A foto e o selo ficam juntos para posicionar a categoria sobre a imagem. -->
                     <div class="product-media">
                         <img
                             src="img/abel.jpg"
@@ -122,6 +136,7 @@
                         <p class="product-meta">Raça: Português</p>
                         <p class="product-price">Preço sob consulta</p>
 
+                        <!-- O botão usa o identificador e o título deste card para adicionar a ave certa. -->
                         <button
                             type="button"
                             class="product-add"
@@ -133,6 +148,7 @@
                     </div>
                 </article>
 
+                <!-- O identificador de Imperador também é o destino do link no carrossel da inicial. -->
                 <article id="produto-imperador" class="product-card">
                     <div class="product-media">
                         <img
@@ -162,6 +178,7 @@
                     </div>
                 </article>
 
+                <!-- O card de Bruxo usa as mesmas classes para receber os estilos e a ação de adicionar. -->
                 <article id="produto-bruxo" class="product-card">
                     <div class="product-media">
                         <img
@@ -193,6 +210,7 @@
             </div>
         </section>
 
+        <!-- A seção mantém o destino do atalho de acessórios mesmo com o catálogo vazio. -->
         <section
             id="acessorios"
             class="shop-section"
@@ -208,6 +226,7 @@
         </section>
     </main>
 
+    <!-- O rodapé repete a navegação principal e oferece acesso direto ao catálogo. -->
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-main">
@@ -251,6 +270,7 @@
                 </div>
             </div>
 
+            <!-- O último link volta ao topo da loja sem trocar de página. -->
             <div class="footer-bottom">
                 <p>© 2026 Galo de Ouro.</p>
 
