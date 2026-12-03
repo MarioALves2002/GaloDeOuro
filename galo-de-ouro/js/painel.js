@@ -140,13 +140,19 @@ function mostrarContas(contas) {
         botao.textContent = conta.perfil === "administrador" ? "Tornar cliente" : "Tornar administrador";
         botao.setAttribute("aria-label", botao.textContent + ": " + conta.email);
         botao.addEventListener("click", function () { alterarPerfil(conta.email); });
-        linha.append(descricao, botao);
+        linha.append(descricao);
+        if (conta.email !== administradorDemo.email) {
+            linha.append(botao);
+        }
         lista.append(linha);
     });
 }
 
 // Muda o perfil da conta escolhida se quem clicou ainda for administrador.
 function alterarPerfil(email) {
+    if (email === administradorDemo.email) {
+        return;
+    }
     if (!verificarAdministrador()) {
         return;
     }

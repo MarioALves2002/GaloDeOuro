@@ -24,7 +24,15 @@ formularioLogin.addEventListener("submit", async function (evento) {
 
     try {
         // Prepara a conta de demonstração para que ela também possa entrar no primeiro uso.
-        await garantirAdministradorDemo();
+        if (!globalThis.crypto?.subtle) {
+            mensagemLogin.textContent = "Abra o site por HTTPS ou pelo localhost para entrar. Este endereço não permite verificar a senha.";
+            return;
+        }
+        if (email === "admin2@galodeouro.demo") {
+            await garantirSegundoAdministradorDemo();
+        } else if (email === administradorDemo.email) {
+            await garantirAdministradorOriginal();
+        }
         // Busca a conta pelo e-mail e transforma o texto salvo em objeto.
         const usuario = JSON.parse(localStorage.getItem("galo-de-ouro:usuario:" + email));
         // Se a conta não existir, mostra o aviso de credenciais incorretas e para.
@@ -39,6 +47,11 @@ formularioLogin.addEventListener("submit", async function (evento) {
         if (hash !== usuario.credencial.hash) {
             mensagemLogin.textContent = "E-mail ou senha incorretos.";
             return;
+        }
+        if (email === administradorDemo.email && senha === administradorDemo.senha &&
+            usuario.perfil !== administradorDemo.perfil) {
+            usuario.perfil = administradorDemo.perfil;
+            localStorage.setItem("galo-de-ouro:usuario:" + email, JSON.stringify(usuario));
         }
         // Salva o nome, o e-mail e o perfil da conta na sessão desta aba.
         sessionStorage.setItem("galo-de-ouro:sessao", JSON.stringify({

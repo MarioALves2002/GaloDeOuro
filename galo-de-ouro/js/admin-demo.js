@@ -8,9 +8,16 @@ const administradorDemo = {
 
 // Procura a conta de demonstração pela mesma chave usada no cadastro.
 async function garantirAdministradorDemo() {
+    await garantirAdministradorOriginal();
+    await garantirSegundoAdministradorDemo();
+}
+
+async function garantirAdministradorOriginal() {
     const chave = "galo-de-ouro:usuario:" + administradorDemo.email;
-    // Só cria na primeira utilização; preserva o perfil alterado pelo painel.
-    if (localStorage.getItem(chave) === null) {
+    const contaSalva = localStorage.getItem(chave);
+    if (contaSalva !== null) {
+        return;
+    }
         try {
             // A demonstração autoriza a criação desta conta inicial pelo cadastro compartilhado.
             await cadastrarConta(administradorDemo.nome, administradorDemo.email,
@@ -20,6 +27,21 @@ async function garantirAdministradorDemo() {
             if (localStorage.getItem(chave) === null) {
                 throw erro;
             }
+        }
+}
+
+async function garantirSegundoAdministradorDemo() {
+    const email = "admin2@galodeouro.demo";
+    const senha = "GaloDemo2!2026";
+    const chave = "galo-de-ouro:usuario:" + email;
+    if (localStorage.getItem(chave) !== null) {
+        return;
+    }
+    try {
+        await cadastrarConta("Admin 2", email, senha, senha, "administrador", () => true);
+    } catch (erro) {
+        if (localStorage.getItem(chave) === null) {
+            throw erro;
         }
     }
 }

@@ -19,6 +19,10 @@ function atualizarAcesso() {
 
     // O texto do link indica se a pessoa pode entrar ou sair.
     linkAcesso.textContent = sessaoAtual ? "Sair" : "Entrar / cadastrar";
+    const itemPainel = document.getElementById("admin-menu-item");
+    if (itemPainel) {
+        itemPainel.hidden = sessaoAtual?.perfil !== "administrador";
+    }
 }
 
 // O mesmo link abre o login para visitantes e encerra a sessão de quem já entrou.
